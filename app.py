@@ -136,3 +136,13 @@ with tab2:
     m2.metric("LOSO F1-Score", f"{res['f1']:.3f}")
     m3.metric("LOSO ROC-AUC", f"{res['roc_auc']:.3f}")
     col_roc, col_cm, col_imp = st.columns(3)
+
+# ROC curve
+    with col_roc:
+        fpr, tpr, _ = roc_curve(res["y_true"], res["y_prob"])
+        fig_roc = go.Figure()
+        fig_roc.add_trace(go.Scatter(x=fpr, y=tpr, mode="lines", name=f"AUC = {res['roc_auc']:.3f}", line=dict(color="#e34a33", width=3)))
+        fig_roc.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="Chance", line=dict(dash="dash", color="gray")))
+        fig_roc.update_layout(title="LOSO ROC Curve", xaxis_title="False Positive Rate", yaxis_title="True Positive Rate", height=360)
+        st.plotly_chart(fig_roc, use_container_width=True)
+        
