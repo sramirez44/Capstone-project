@@ -150,3 +150,17 @@ def evaluate_loso_models(df_clean: pd.DataFrame, use_normalized: bool = True) ->
             clf.fit(X[train_idx], y[train_idx])
             y_prob[test_idx] = clf.predict_proba(X[test_idx])[:, 1]
             y_pred[test_idx] = clf.predict(X[test_idx])
+
+        # fit onto clean data for future inference
+        clf.fit(X, y)
+        results[name] = {
+            "model": clf,
+            "accuracy": accuracy_score(y, y_pred),
+            "f1": f1_score(y, y_pred),
+            "roc_auc": roc_auc_score(y, y_prob),
+            "cm": confusion_matrix(y, y_pred),
+            "y_true": y,
+            "y_prob": y_prob,
+            "feature_cols": feature_cols,
+        }
+    return results
