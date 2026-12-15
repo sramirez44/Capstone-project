@@ -14,4 +14,13 @@ from data import (
     clean_and_normalize,
     run_hypothesis_tests,
     evaluate_loso_models,
+
+)# configure layout and page
+st.set_page_config(
+    page_title="WESAD Autonomic Stress Detector by Sebastian Ramirez",
+    page_icon="🫀",
+    layout="wide",
 )
+
+st.title("🫀 Wearable Stress & Autonomic Recovery Detector")
+st.caption("Sebastian Ramirez")
