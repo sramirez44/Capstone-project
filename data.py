@@ -81,9 +81,9 @@ def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, see
 def clean_and_normalize(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """Removes motion corrupted outliers and computes within subject z scores."""
     initial_count = len(df)
-    df_clean = df.dropna(subset=FEATURES + ["subject_id", "stress_label"]).copy()
+    df_clean = df.dropna(subset=features + ["subject_id", "stress_label"]).copy()
 
-# remove outliers based on physiological plausibility
+    # remove outliers based on physiological plausibility
     valid_mask = (
         df_clean["hr_bpm"].between(40, 165)
         & df_clean["rmssd_ms"].between(5, 140)
@@ -93,3 +93,17 @@ def clean_and_normalize(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     )
     df_clean = df_clean[valid_mask].reset_index(drop=True)
     removed_count = initial_count - len(df_clean)
+
+    # standardize each biomarker for each subject to isolate stress reactivity and baseline differences
+    for feat in features:
+        subj_mean = df_clean.groupby("subject_id")[feat].transform("mean")
+        subj_std = df_clean.groupby("subject_id")[feat].transform("std").replace(0, 1.0)
+        df_clean[f"{feat}_z"] = (df_clean[feat] - subj_mean) / subj_std
+
+    audit = {
+        "initial_rows": initial_count,
+        "clean_rows": len(df_clean),
+        "removed_artifacts": removed_count,
+        "subjects": df_clean["subject_id"].nunique(),
+    }
+    return df_clean, audit
