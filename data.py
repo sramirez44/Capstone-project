@@ -67,12 +67,19 @@ def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, see
                 })
     df = pd.DataFrame(records)
 
-# add artifacts to the dataset
-n_artifacts = int(0.035 * len(df))
-artifact_rows = rng.choice(df.index, size=n_artifacts, replace=False)
-for idx in artifact_rows:
-    if rng.random() < 0.5:
-        df.loc[idx, "hr_bpm"] = rng.uniform(175, 215)
-    else:
-        df.loc[idx, "rmssd_ms"] = rng.uniform(165, 240)
-return df
+    # add artifacts to the dataset
+    n_artifacts = int(0.035 * len(df))
+    artifact_rows = rng.choice(df.index, size=n_artifacts, replace=False)
+    for idx in artifact_rows:
+        if rng.random() < 0.5:
+            df.loc[idx, "hr_bpm"] = rng.uniform(175, 215)
+        else:
+            df.loc[idx, "rmssd_ms"] = rng.uniform(165, 240)
+    return df
+
+# clean and normalize dataset
+def clean_and_normalize(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Removes motion corrupted outliers and computes within subject z scores."""
+    initial_count = len(df)
+    df_clean = df.dropna(subset=FEATURES + ["subject_id", "stress_label"]).copy()
+    
