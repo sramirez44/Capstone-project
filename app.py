@@ -50,3 +50,10 @@ st.markdown(
     "2. **LOSO Model Diagnostics:** Evaluate model performance with and without subject normalization.\n"
     "3. **Interactive Stress Profiler:** Simulate autonomic biomarkers to evaluate real-time stress probability."
 )
+
+# load raw dataset
+if uploaded_file is not None:
+    raw_df = pd.read_csv(uploaded_file)
+else:
+    raw_df = generate_wesad_cohort(n_subjects=15, windows_per_state=24, seed=42)
+    
