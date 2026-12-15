@@ -212,3 +212,16 @@ with tab3:
         "resp_rate_bpm": in_resp,
         "skin_temp_c": in_temp,
     }
+
+# standardize slider inputs
+x_vec = []
+z_contributions = {}
+for feat in features:
+    mu = clean_df[feat].mean()
+    sigma = clean_df[feat].std()
+    z_val = (input_dict[feat] - mu) / sigma
+    x_vec.append(z_val if use_subject_norm else input_dict[feat])
+    z_contributions[feature_labels[feat]] = z_val
+
+active_clf = model_results[model_choice]["model"]
+ stress_prob = float(active_clf.predict_proba(np.array([x_vec]))[0, 1])
