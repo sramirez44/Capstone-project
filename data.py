@@ -65,6 +65,14 @@ def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, see
                     "resp_rate_bpm": max(8.0, rng.normal(resp_m, 1.6)),
                     "skin_temp_c": rng.normal(temp_m + temp_offset, 0.22),
                 })
-
     df = pd.DataFrame(records)
-    
+
+# add artifacts to the dataset
+n_artifacts = int(0.035 * len(df))
+artifact_rows = rng.choice(df.index, size=n_artifacts, replace=False)
+for idx in artifact_rows:
+    if rng.random() < 0.5:
+        df.loc[idx, "hr_bpm"] = rng.uniform(175, 215)
+    else:
+        df.loc[idx, "rmssd_ms"] = rng.uniform(165, 240)
+return df
