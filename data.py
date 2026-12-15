@@ -125,3 +125,18 @@ def run_hypothesis_tests(df_clean: pd.DataFrame) -> pd.DataFrame:
             "Mann-Whitney p-value": f"{p_val:.2e}",
         })
     return pd.DataFrame(rows)
+
+# train and evaluate
+def evaluate_loso_models(df_clean: pd.DataFrame, use_normalized: bool = True) -> dict:
+    """Trains and evaluates classifiers via Leave-One-Subject-Out (LOSO) CV to prevent data leakage."""
+    feature_cols = [f"{f}_z" for f in features] if use_normalized else features
+    X = df_clean[feature_cols].values
+    y = df_clean["stress_label"].values
+    groups = df_clean["subject_id"].values
+
+    logo = LeaveOneGroupOut()
+    models = {
+        "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
+        "Random Forest": RandomForestClassifier(n_estimators=150, max_depth=6, random_state=42),
+    }
+    results = {}
