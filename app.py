@@ -56,4 +56,8 @@ if uploaded_file is not None:
     raw_df = pd.read_csv(uploaded_file)
 else:
     raw_df = generate_wesad_cohort(n_subjects=15, windows_per_state=24, seed=42)
-    
+
+# run data cleaning and normalization
+clean_df, audit = clean_and_normalize(raw_df)
+stats_df = run_hypothesis_tests(clean_df)
+model_results = evaluate_loso_models(clean_df, use_normalized=use_subject_norm)
