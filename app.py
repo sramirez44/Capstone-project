@@ -114,3 +114,8 @@ with tab1:
         )
         fig_box.update_layout(showlegend=False, height=400)
         st.plotly_chart(fig_box, use_container_width=True)
+
+        with c2:
+        st.markdown("**Non-Parametric Hypothesis - Stress vs. Non-Stress**")
+        st.dataframe(stats_df, use_container_width=True, hide_index=True, height=340)
+        st.caption("Mann-Whitney U test evaluates median shifts across clean windows (α = 0.05).")
