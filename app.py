@@ -145,4 +145,37 @@ with tab2:
         fig_roc.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", name="Chance", line=dict(dash="dash", color="gray")))
         fig_roc.update_layout(title="LOSO ROC Curve", xaxis_title="False Positive Rate", yaxis_title="True Positive Rate", height=360)
         st.plotly_chart(fig_roc, use_container_width=True)
-        
+
+# Confusion matrix
+    with col_cm:
+        cm = res["cm"]
+        fig_cm = px.imshow(
+            cm,
+            text_auto=True,
+            x=["Predicted Rest", "Predicted Stress"],
+            y=["Actual Rest", "Actual Stress"],
+            color_continuous_scale="Blues",
+            title="Confusion Matrix",
+        )
+        fig_cm.update_layout(coloraxis_showscale=False, height=360)
+        st.plotly_chart(fig_cm, use_container_width=True)
+
+# Feature importance
+with col_imp:
+        clf = res["model"]
+        importances = clf.feature_importances_ if hasattr(clf, "feature_importances_") else np.abs(clf.coef_[0])
+        imp_df = pd.DataFrame({
+            "Biomarker": [features_labels[f] for f in features],
+            "Importance": importances,
+        }).sort_values("Importance", ascending=True)
+
+        fig_imp = px.bar(
+            imp_df,
+            x="Importance",
+            y="Biomarker",
+            orientation="h",
+            title="Learned Physiological Drivers",
+            color_discrete_sequence=["#2b8cbe"],
+        )
+        fig_imp.update_layout(height=360)
+        st.plotly_chart(fig_imp, use_container_width=True)
