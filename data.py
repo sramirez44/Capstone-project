@@ -44,5 +44,10 @@ def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, see
         rmssd_offset = rng.normal(0, 11.0)
         eda_offset = rng.uniform(-0.8, 1.8)
         temp_offset = rng.normal(0, 0.5)
-        
 
+        # sample windows across baseline, stress, and recovery states
+        for state_name, label, hr_m, rmssd_m, sdnn_m, lfhf_m, eda_m, scr_m, resp_m, temp_m in [
+            ("Baseline", 0, 71.0, 46.0, 58.0, 1.35, 2.2, 2.1, 14.5, 33.6),
+            ("Stress (TSST)", 1, 91.5, 24.5, 36.0, 3.45, 5.8, 7.4, 19.2, 32.7),
+            ("Amusement/Recovery", 0, 74.0, 42.0, 54.0, 1.55, 2.7, 2.8, 15.3, 33.4), ]:
+            
