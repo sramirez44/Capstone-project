@@ -49,5 +49,22 @@ def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, see
         for state_name, label, hr_m, rmssd_m, sdnn_m, lfhf_m, eda_m, scr_m, resp_m, temp_m in [
             ("Baseline", 0, 71.0, 46.0, 58.0, 1.35, 2.2, 2.1, 14.5, 33.6),
             ("Stress (TSST)", 1, 91.5, 24.5, 36.0, 3.45, 5.8, 7.4, 19.2, 32.7),
-            ("Amusement/Recovery", 0, 74.0, 42.0, 54.0, 1.55, 2.7, 2.8, 15.3, 33.4), ]:
-            
+            ("Amusement/Recovery", 0, 74.0, 42.0, 54.0, 1.55, 2.7, 2.8, 15.3, 33.4), 
+            ]:
+            for w in range(windows_per_state):
+                records.append({
+                    "subject_id": subj_id,
+                    "condition": state_name,
+                    "stress_label": label,
+                    "hr_bpm": rng.normal(hr_m + hr_offset, 4.5),
+                    "rmssd_ms": max(6.0, rng.normal(rmssd_m + rmssd_offset, 5.2)),
+                    "sdnn_ms": max(10.0, rng.normal(sdnn_m + rmssd_offset * 1.1, 6.5)),
+                    "lf_hf_ratio": max(0.2, rng.normal(lfhf_m, 0.45)),
+                    "eda_tonic_us": max(0.2, rng.normal(eda_m + eda_offset, 0.55)),
+                    "eda_phasic_peaks": max(0, int(round(rng.normal(scr_m, 1.4)))),
+                    "resp_rate_bpm": max(8.0, rng.normal(resp_m, 1.6)),
+                    "skin_temp_c": rng.normal(temp_m + temp_offset, 0.22),
+                })
+
+    df = pd.DataFrame(records)
+    
