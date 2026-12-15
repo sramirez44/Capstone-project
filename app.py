@@ -245,3 +245,17 @@ with s_col2:
             "Biomarker": list(z_contributions.keys()),
             "Z-Score Deviation": list(z_contributions.values()),
         }).sort_values("Z-Score Deviation")
+        
+# create bar chart for z-score contributions
+        fig_z = px.bar(
+            z_df,
+            x="Z-Score Deviation",
+            y="Biomarker",
+            orientation="h",
+            title="Biomarker Deviation Profile",
+            color="Z-Score Deviation",
+            color_continuous_scale="RdBu_r",
+            range_color=[-2.5, 2.5],
+        )
+        fig_z.update_layout(height=360, coloraxis_showscale=False)
+        st.plotly_chart(fig_z, use_container_width=True)
