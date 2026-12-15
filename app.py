@@ -90,3 +90,27 @@ with tab1:
             "Select Physiological Biomarker to Inspect",
             options=features,
             format_func=lambda k: features_labels[k],
+        )
+        view_scale = st.radio(
+            "Distribution Scale",
+            ["Raw Physiological Units", "Subject Normalized Z Score"],
+            horizontal=True,
+        )
+        plot_col = f"{selected_feat}_z" if view_scale == "Subject Normalized Z Score" else selected_feat
+
+        fig_box = px.box(
+            clean_df,
+            x="condition",
+            y=plot_col,
+            color="condition",
+            points="outliers",
+            title=f"{features_labels[selected_feat]} Across Experimental States",
+            labels={"condition": "Protocol State", plot_col: view_scale},
+            color_discrete_map={
+                "Baseline": "#2b8cbe",
+                "Stress": "#e34a33",
+                "Recovery": "#31a354",
+            },
+        )
+        fig_box.update_layout(showlegend=False, height=400)
+        st.plotly_chart(fig_box, use_container_width=True)
