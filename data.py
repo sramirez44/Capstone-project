@@ -30,3 +30,11 @@ features_labels = {
     "resp_rate_bpm": "Respiration Rate (br/min)",
     "skin_temp_c": "Peripheral Skin Temp (°C)",
 }
+
+# create dataset
+def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, seed: int = 42) -> pd.DataFrame:
+    """ This code creates a dataset that is similar to the WESAD dataset with subject offsets and about 3.5% of artifact"""
+    rng = np.random.default_rng(seed)
+    records = []
+    for subj_idx in range(1, n_subjects + 1):
+        subj_id = f"S{subj_idx:02d}"
