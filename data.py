@@ -8,3 +8,25 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import LeaveOneGroupOut
 from sklearn.metrics import roc_auc_score, confusion_matrix, accuracy_score, f1_score
+
+# features and labels
+features = [
+    "hr_bpm",
+    "rmssd_ms",
+    "sdnn_ms",
+    "lf_hf_ratio",
+    "eda_tonic_us",
+    "eda_phasic_peaks",
+    "resp_rate_bpm",
+    "skin_temp_c",
+]
+features_labels = {
+    "hr_bpm": "Heart Rate (BPM)",
+    "rmssd_ms": "HRV RMSSD (ms)",
+    "sdnn_ms": "HRV SDNN (ms)",
+    "lf_hf_ratio": "LF/HF Sympathovagal Ratio",
+    "eda_tonic_us": "Tonic EDA (µS)",
+    "eda_phasic_peaks": "Phasic SCR Peaks (/min)",
+    "resp_rate_bpm": "Respiration Rate (br/min)",
+    "skin_temp_c": "Peripheral Skin Temp (°C)",
+}
