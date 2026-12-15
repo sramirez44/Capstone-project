@@ -33,8 +33,16 @@ features_labels = {
 
 # create dataset
 def generate_wesad_cohort(n_subjects: int = 15, windows_per_state: int = 24, seed: int = 42) -> pd.DataFrame:
-    """ This code creates a dataset that is similar to the WESAD dataset with subject offsets and about 3.5% of artifact"""
+    """ This code creates a dataset that is similar to the WESAD dataset with subject differences and about 3.5% of artifact"""
     rng = np.random.default_rng(seed)
     records = []
     for subj_idx in range(1, n_subjects + 1):
         subj_id = f"S{subj_idx:02d}"
+
+        # simulate natural intersubject resting baseline differences
+        hr_offset = rng.normal(0, 7.5)
+        rmssd_offset = rng.normal(0, 11.0)
+        eda_offset = rng.uniform(-0.8, 1.8)
+        temp_offset = rng.normal(0, 0.5)
+        
+
