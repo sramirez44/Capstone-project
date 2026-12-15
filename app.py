@@ -221,7 +221,27 @@ for feat in features:
     sigma = clean_df[feat].std()
     z_val = (input_dict[feat] - mu) / sigma
     x_vec.append(z_val if use_subject_norm else input_dict[feat])
-    z_contributions[feature_labels[feat]] = z_val
+    z_contributions[features_labels[feat]] = z_val
 
+# compute stress probability and biomarker z score breakdown
 active_clf = model_results[model_choice]["model"]
- stress_prob = float(active_clf.predict_proba(np.array([x_vec]))[0, 1])
+stress_prob = float(active_clf.predict_proba(np.array([x_vec]))[0, 1])
+with s_col2:
+        state_label = "STRESS" if stress_prob >= 0.5 else "RECOVERED"
+        badge_color = "#e34a33" if stress_prob >= 0.5 else "#31a354"
+
+        st.markdown(
+            f"""
+            <div style="padding:20px; border-radius:10px; border:2px solid {badge_color}; background-color:rgba(0,0,0,0.03);">
+                <h3 style="margin:0; color:{badge_color};">{state_label}</h3>
+                <h1 style="margin:8px 0;">{stress_prob * 100:.1f}% Stress Probability</h1>
+                <p style="margin:0;">Classifier: <b>{model_choice}</b> | Normalization: <b>{'Enabled' if use_subject_norm else 'Disabled'}</b></p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        z_df = pd.DataFrame({
+            "Biomarker": list(z_contributions.keys()),
+            "Z-Score Deviation": list(z_contributions.values()),
+        }).sort_values("Z-Score Deviation")
