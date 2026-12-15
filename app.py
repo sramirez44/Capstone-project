@@ -61,3 +61,10 @@ else:
 clean_df, audit = clean_and_normalize(raw_df)
 stats_df = run_hypothesis_tests(clean_df)
 model_results = evaluate_loso_models(clean_df, use_normalized=use_subject_norm)
+
+# display metrics
+k1, k2, k3, k4 = st.columns(4)
+k1.metric("Subjects Analyzed", f"{audit['subjects']}")
+k2.metric("Clean 60s Windows", f"{audit['clean_rows']}", f"-{audit['removed_artifacts']} motion artifacts removed")
+k3.metric("Best LOSO ROC-AUC", f"{model_results['Random Forest']['roc_auc']:.3f}", "Random Forest")
+k4.metric("Best LOSO Accuracy", f"{model_results['Random Forest']['accuracy'] * 100:.1f}%", "Leakage-Free CV")
