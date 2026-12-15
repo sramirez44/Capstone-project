@@ -107,3 +107,21 @@ def clean_and_normalize(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "subjects": df_clean["subject_id"].nunique(),
     }
     return df_clean, audit
+
+# run hypothesis tests
+def run_hypothesis_tests(df_clean: pd.DataFrame) -> pd.DataFrame:
+    """Compares Non-Stress vs. Stress medians using two sided Mann-Whitney U tests."""
+    stress_df = df_clean[df_clean["stress_label"] == 1]
+    rest_df = df_clean[df_clean["stress_label"] == 0]
+
+    rows = []
+    for feat in features:
+        u_stat, p_val = stats.mannwhitneyu(stress_df[feat], rest_df[feat], alternative="two-sided")
+        rows.append({
+            "Biomarker": features_labels[feat],
+            "Non-Stress Median": round(rest_df[feat].median(), 2),
+            "Stress Median": round(stress_df[feat].median(), 2),
+            "Delta (%)": round(((stress_df[feat].median() - rest_df[feat].median()) / rest_df[feat].median()) * 100, 1),
+            "Mann-Whitney p-value": f"{p_val:.2e}",
+        })
+    return pd.DataFrame(rows)
