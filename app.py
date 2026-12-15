@@ -187,3 +187,15 @@ with tab3:
         "Adjust simulated wearable inputs below. The profiler standardizes inputs against cohort resting baselines "
         "and computes acute sympathetic arousal probability using the trained classifier."
     )
+    s_col1, s_col2 = st.columns([1.1, 1])
+
+# create sliders for each biomarker
+    with s_col1:
+        in_hr = st.slider("Heart Rate (BPM)", 50.0, 140.0, 88.0, 0.5)
+        in_rmssd = st.slider("HRV RMSSD (ms) /Vagally Mediated", 8.0, 90.0, 26.0, 0.5)
+        in_sdnn = st.slider("HRV SDNN (ms) / Overall Variability", 12.0, 110.0, 38.0, 0.5)
+        in_lfhf = st.slider("LF/HF Spectral Power Ratio", 0.3, 6.0, 3.2, 0.1)
+        in_eda = st.slider("Tonic Electrodermal Activity (µS)", 0.5, 12.0, 5.4, 0.1)
+        in_scr = st.slider("Phasic Skin Conductance Responses ( per min)", 0, 15, 7, 1)
+        in_resp = st.slider("Respiration Rate (breaths/min)", 9.0, 28.0, 18.5, 0.5)
+        in_temp = st.slider("Peripheral Skin Temperature (°C)", 30.5, 35.5, 32.8, 0.1)
