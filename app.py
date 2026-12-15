@@ -74,3 +74,19 @@ tab1, tab2, tab3 = st.tabs([
     "📊 1. Data Cleaning & Biomarker EDA",
     "🧠 2. LOSO Model Validation",
     "🎛️ 3. Interactive Autonomic Stress Profiler",
+
+])
+# tab 1
+with tab1:
+    st.subheader("Artifact Rejection & Subject Normalization")
+    st.write(
+        "Wearable sensors suffer from motion-induced R-peak double counting and baseline drift across individuals. "
+        "Windows violating physiological plausibility bounds (`HR 40–165 BPM`, `RMSSD 5–140 ms`) are rejected prior to modeling."
+    )
+
+    c1, c2 = st.columns([1.2, 1])
+    with c1:
+        selected_feat = st.selectbox(
+            "Select Physiological Biomarker to Inspect",
+            options=features,
+            format_func=lambda k: features_labels[k],
