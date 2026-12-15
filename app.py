@@ -68,3 +68,9 @@ k1.metric("Subjects Analyzed", f"{audit['subjects']}")
 k2.metric("Clean 60s Windows", f"{audit['clean_rows']}", f"-{audit['removed_artifacts']} motion artifacts removed")
 k3.metric("Best LOSO ROC-AUC", f"{model_results['Random Forest']['roc_auc']:.3f}", "Random Forest")
 k4.metric("Best LOSO Accuracy", f"{model_results['Random Forest']['accuracy'] * 100:.1f}%", "Leakage-Free CV")
+
+# create tabs for each section 
+tab1, tab2, tab3 = st.tabs([
+    "📊 1. Data Cleaning & Biomarker EDA",
+    "🧠 2. LOSO Model Validation",
+    "🎛️ 3. Interactive Autonomic Stress Profiler",
