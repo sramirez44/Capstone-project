@@ -15,7 +15,7 @@ from data import (
     run_hypothesis_tests,
     evaluate_loso_models,
 
-)# configure layout and page
+)# create layout and page
 st.set_page_config(
     page_title="WESAD Autonomic Stress Detector by Sebastian Ramirez",
     page_icon="🫀",
@@ -24,3 +24,20 @@ st.set_page_config(
 
 st.title("🫀 Wearable Stress & Autonomic Recovery Detector")
 st.caption("Sebastian Ramirez")
+
+# create sidebar
+with st.sidebar:
+    st.header("Data Selection")
+    data_mode = st.radio(
+        "Dataset Source",
+        ["WESAD Dataset", "Upload CSV"],
+        help="Select the source of the dataset. You can either use the WESAD dataset or upload your own CSV file."
+    )
+    uploaded_file = None
+    if data_mode == "Upload CSV":
+        uploaded_file = st.file_uploader("Upload physiological data", type=["csv"])
+    use_subject_norm = st.toggle(
+        "Subject z score normalization",
+        value=True,
+        help="Standardize each biomarker within each subject to remove baseline differences between subjects.",
+    )
