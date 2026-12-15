@@ -140,3 +140,13 @@ def evaluate_loso_models(df_clean: pd.DataFrame, use_normalized: bool = True) ->
         "Random Forest": RandomForestClassifier(n_estimators=150, max_depth=6, random_state=42),
     }
     results = {}
+
+    for name, clf in models.items():
+        y_prob = np.zeros(len(y))
+        y_pred = np.zeros(len(y), dtype=int)
+
+        # cross validation
+        for train_idx, test_idx in logo.split(X, y, groups):
+            clf.fit(X[train_idx], y[train_idx])
+            y_prob[test_idx] = clf.predict_proba(X[test_idx])[:, 1]
+            y_pred[test_idx] = clf.predict(X[test_idx])
