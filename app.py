@@ -161,7 +161,7 @@ with tab2:
         st.plotly_chart(fig_cm, use_container_width=True)
 
 # Feature importance
-with col_imp:
+    with col_imp:
         clf = res["model"]
         importances = clf.feature_importances_ if hasattr(clf, "feature_importances_") else np.abs(clf.coef_[0])
         imp_df = pd.DataFrame({
@@ -179,3 +179,11 @@ with col_imp:
         )
         fig_imp.update_layout(height=360)
         st.plotly_chart(fig_imp, use_container_width=True)
+
+# tab 3
+with tab3:
+    st.subheader("Real-Time Physiological Stress State Simulator")
+    st.write(
+        "Adjust simulated wearable inputs below. The profiler standardizes inputs against cohort resting baselines "
+        "and computes acute sympathetic arousal probability using the trained classifier."
+    )
