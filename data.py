@@ -82,4 +82,14 @@ def clean_and_normalize(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """Removes motion corrupted outliers and computes within subject z scores."""
     initial_count = len(df)
     df_clean = df.dropna(subset=FEATURES + ["subject_id", "stress_label"]).copy()
-    
+
+# remove outliers based on physiological plausibility
+    valid_mask = (
+        df_clean["hr_bpm"].between(40, 165)
+        & df_clean["rmssd_ms"].between(5, 140)
+        & df_clean["sdnn_ms"].between(8, 180)
+        & df_clean["resp_rate_bpm"].between(6, 35)
+        & df_clean["eda_tonic_us"].between(0.05, 25.0)
+    )
+    df_clean = df_clean[valid_mask].reset_index(drop=True)
+    removed_count = initial_count - len(df_clean)
