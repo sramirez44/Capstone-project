@@ -41,3 +41,12 @@ with st.sidebar:
         value=True,
         help="Standardize each biomarker within each subject to remove baseline differences between subjects.",
     )
+
+# create main content
+st.divider()
+st.markdown(
+    "**How to Use This App:**\n"
+    "1. **Data & Cleaning:** Compare unfiltered vs filtered data**\n"
+    "2. **LOSO Model Diagnostics:** Evaluate model performance with and without subject normalization.\n"
+    "3. **Interactive Stress Profiler:** Simulate autonomic biomarkers to evaluate real-time stress probability."
+)
