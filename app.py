@@ -14,8 +14,9 @@ from data import (
     clean_and_normalize,
     run_hypothesis_tests,
     evaluate_loso_models,
+)
 
-)# create layout and page
+# create layout and page
 st.set_page_config(
     page_title="WESAD Autonomic Stress Detector by Sebastian Ramirez",
     page_icon="🫀",
@@ -115,7 +116,23 @@ with tab1:
         fig_box.update_layout(showlegend=False, height=400)
         st.plotly_chart(fig_box, use_container_width=True)
 
-        with c2:
+    with c2:
         st.markdown("**Non-Parametric Hypothesis - Stress vs. Non-Stress**")
         st.dataframe(stats_df, use_container_width=True, hide_index=True, height=340)
         st.caption("Mann-Whitney U test evaluates median shifts across clean windows (α = 0.05).")
+
+# tab 2
+with tab2:
+    st.subheader("Leave-One-Subject-Out (LOSO) Cross-Validation")
+    st.write(
+        "Standard random k-fold splits leak subject physiology across train and test sets. "
+        "Every model here is evaluated by holding out all windows of one unseen subject per fold. "
+        "Toggle **Subject-Wise Z-Score Normalization** in the sidebar to observe the generalization gain."
+    )
+    model_choice = st.selectbox("Select Classifier", ["Random Forest", "Logistic Regression"])
+    res = model_results[model_choice]
+    m1, m2, m3 = st.columns(3)
+    m1.metric("LOSO Accuracy", f"{res['accuracy'] * 100:.2f}%")
+    m2.metric("LOSO F1-Score", f"{res['f1']:.3f}")
+    m3.metric("LOSO ROC-AUC", f"{res['roc_auc']:.3f}")
+    col_roc, col_cm, col_imp = st.columns(3)
