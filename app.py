@@ -199,3 +199,16 @@ with tab3:
         in_scr = st.slider("Phasic Skin Conductance Responses ( per min)", 0, 15, 7, 1)
         in_resp = st.slider("Respiration Rate (breaths/min)", 9.0, 28.0, 18.5, 0.5)
         in_temp = st.slider("Peripheral Skin Temperature (°C)", 30.5, 35.5, 32.8, 0.1)
+
+
+# create input dictionary for model prediction
+    input_dict = {
+        "hr_bpm": in_hr,
+        "rmssd_ms": in_rmssd,
+        "sdnn_ms": in_sdnn,
+        "lf_hf_ratio": in_lfhf,
+        "eda_tonic_us": in_eda,
+        "eda_phasic_peaks": in_scr,
+        "resp_rate_bpm": in_resp,
+        "skin_temp_c": in_temp,
+    }
